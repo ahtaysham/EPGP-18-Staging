@@ -12,14 +12,15 @@ async function main() {
     if (!response.ok) throw new Error(`PostHog API HTTP ${response.status}: ${(await response.text()).slice(0,300)}`);
     return response.json();
   }
-  const [summary,daily,sections,active30]=await Promise.all([
+  const [summary,daily,sections,active7,active30]=await Promise.all([
     query("SELECT count(), uniq(distinct_id), uniqIf(person_id, person_id IS NOT NULL) FROM events WHERE event = '$pageview'"),
     query("SELECT toDate(timestamp), count(), uniq(distinct_id) FROM events WHERE event = '$pageview' AND timestamp >= toStartOfDay(now()) - INTERVAL 6 DAY GROUP BY toDate(timestamp) ORDER BY toDate(timestamp)"),
     query("SELECT properties.section, count() FROM events WHERE event = 'page_view' AND timestamp >= now() - INTERVAL 30 DAY GROUP BY properties.section ORDER BY count() DESC LIMIT 20"),
+    query("SELECT uniq(distinct_id) FROM events WHERE event = '$pageview' AND timestamp >= now() - INTERVAL 7 DAY"),
     query("SELECT uniq(distinct_id) FROM events WHERE event = '$pageview' AND timestamp >= now() - INTERVAL 30 DAY")
   ]);
-  const row=summary.results?.[0]||[0,0,0],active=active30.results?.[0]||[0];
-  fs.writeFileSync(output,JSON.stringify({configured:true,source:'PostHog',fetched_at:new Date().toISOString(),page_views:Number(row[0]||0),unique_visitors:Number(row[1]||0),identified_visitors:Number(row[2]||0),active_30d:{unique_visitors:Number(active[0]||0)},daily:(daily.results||[]).map(x=>({day:String(x[0]),page_views:Number(x[1]||0),unique_visitors:Number(x[2]||0)})),sections:(sections.results||[]).map(x=>({section:String(x[0]||'Other'),views:Number(x[1]||0)}))},null,2));
+  const row=summary.results?.[0]||[0,0,0],week=active7.results?.[0]||[0],active=active30.results?.[0]||[0];
+  fs.writeFileSync(output,JSON.stringify({configured:true,source:'PostHog',fetched_at:new Date().toISOString(),page_views:Number(row[0]||0),unique_visitors:Number(row[1]||0),identified_visitors:Number(row[2]||0),active_7d:{unique_visitors:Number(week[0]||0)},active_30d:{unique_visitors:Number(active[0]||0)},daily:(daily.results||[]).map(x=>({day:String(x[0]),page_views:Number(x[1]||0),unique_visitors:Number(x[2]||0)})),sections:(sections.results||[]).map(x=>({section:String(x[0]||'Other'),views:Number(x[1]||0)}))},null,2));
   console.log('PostHog aggregate analytics snapshot generated.');
 }
 main().catch(e=>{console.error(e);process.exit(1);});
