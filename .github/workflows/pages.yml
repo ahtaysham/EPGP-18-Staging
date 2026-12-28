@@ -1,8 +1,10 @@
-name: Deploy isolated EPGP-18 staging site
+name: Refresh PostHog analytics and deploy Pages
 on:
   push:
     branches: ["main"]
   workflow_dispatch:
+  schedule:
+    - cron: "17 * * * *"
 permissions:
   contents: read
   pages: write
@@ -19,6 +21,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
+      - name: Generate aggregate PostHog report
+        env:
+          POSTHOG_PERSONAL_API_KEY: ${{ secrets.POSTHOG_PERSONAL_API_KEY }}
+          POSTHOG_PROJECT_ID: ${{ vars.POSTHOG_PROJECT_ID }}
+          POSTHOG_HOST: ${{ vars.POSTHOG_HOST }}
+        run: node scripts/refresh-posthog-analytics.cjs
       - uses: actions/upload-pages-artifact@v4
         with:
           path: .
