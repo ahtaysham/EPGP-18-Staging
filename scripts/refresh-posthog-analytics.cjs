@@ -14,7 +14,7 @@ async function main() {
   }
   const [summary,daily,sections,active7,active30]=await Promise.all([
     query("SELECT count(), uniq(distinct_id), uniqIf(person_id, person_id IS NOT NULL) FROM events WHERE event = 'page_view'"),
-    query("SELECT toDate(timestamp), count(), uniq(distinct_id) FROM events WHERE event = 'page_view' AND timestamp >= toStartOfDay(now()) - INTERVAL 6 DAY GROUP BY toDate(timestamp) ORDER BY toDate(timestamp)"),
+    query("SELECT toDate(timestamp), count(), uniq(distinct_id) FROM events WHERE event = 'page_view' GROUP BY toDate(timestamp) ORDER BY toDate(timestamp)"),
     query("SELECT properties.section, count() FROM events WHERE event = 'page_view' AND timestamp >= now() - INTERVAL 30 DAY GROUP BY properties.section ORDER BY count() DESC LIMIT 20"),
     query("SELECT uniq(distinct_id) FROM events WHERE event = 'page_view' AND timestamp >= now() - INTERVAL 7 DAY"),
     query("SELECT uniq(distinct_id) FROM events WHERE event = 'page_view' AND timestamp >= now() - INTERVAL 30 DAY")
