@@ -7,7 +7,7 @@ This repository hosts a separate GitHub Pages staging copy of the EPGP-18 Planne
 - Production Netlify deployment and production Supabase configuration are not managed here.
 
 ## Deployment
-GitHub Actions deploys this static site to GitHub Pages on pushes to `main` and on manual workflow dispatch. Enable **Settings → Pages → Build and deployment → GitHub Actions** for this repository only.
+GitHub Actions deploys this static site to GitHub Pages on pushes to `main`, manual dispatch, and hourly PostHog aggregate refreshes. Enable **Settings → Pages → Build and deployment → GitHub Actions** for this repository only.
 
 ## Authentication and data
 The frontend uses the existing Supabase project URL and public publishable key. A publishable key is intended for browser use; security depends on correctly configured Row Level Security policies. Before testing sign-in, add this staging URL to Supabase Auth's allowed redirect URLs. Do not change the production Site URL or remove existing redirect URLs.
