@@ -212,6 +212,17 @@ html[data-theme="dark"] body #community .pill{background:#263754!important;color
 .countdown-unit strong{display:block;font-size:24px;line-height:1.1;color:#fff;font-variant-numeric:tabular-nums}
 .countdown-unit small{display:block;margin-top:4px;color:#d7e1f1;font-size:9px;text-transform:uppercase;letter-spacing:1px}
 .countdown-timezone{display:block;margin-top:9px;color:#c1cee2;font-size:9px}
+
+/* Prominent digital countdown display */
+.countdown-intro{margin-bottom:10px;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#f7d98e}
+.countdown-units{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-width:520px}
+.countdown-unit{min-width:0;padding:13px 8px 11px;border:1px solid #e6c47799;border-radius:12px;background:linear-gradient(180deg,#07152b 0%,#142b4c 100%);box-shadow:inset 0 1px 0 #ffffff18,0 5px 16px #00000030}
+.countdown-unit strong{font-family:"Courier New",monospace;font-size:clamp(25px,3.4vw,38px);font-weight:800;line-height:1;color:#f8d98e;letter-spacing:1.5px;font-variant-numeric:tabular-nums;text-shadow:0 0 13px #f2ca6b55}
+.countdown-unit small{margin-top:7px;font-size:9px;font-weight:800;letter-spacing:1.3px;color:#e8edf7}
+.countdown-timezone{font-size:10px;letter-spacing:.2px}
+@media(max-width:700px){.countdown-units{gap:7px}.countdown-unit{padding:11px 5px}.countdown-unit strong{font-size:clamp(22px,5vw,30px)}}
+@media(max-width:430px){.countdown-units{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}.countdown-unit{padding:10px 3px}.countdown-unit strong{font-size:clamp(19px,5.3vw,24px);letter-spacing:.5px}.countdown-unit small{font-size:7px;letter-spacing:.7px}}
+
 .new-year-greeting{max-width:590px;padding:12px 14px;border:1px solid #d5a84f;border-radius:12px;background:#ffffff12}
 .new-year-greeting strong{display:block;color:#f5d993;font-size:17px}
 .new-year-greeting p{margin:6px 0 0;color:#e7edf7;font-size:12px;line-height:1.6}
@@ -259,9 +270,9 @@ html[data-theme="dark"] body #community .pill{background:#263754!important;color
     <h2>Welcome, 2027</h2>
     <p class="new-year-lead">New goals. Fresh perspectives. Greater achievements.</p>
     <div id="newYearCountdown" class="new-year-countdown" aria-live="polite">
-      <span class="countdown-intro">The new year begins in</span>
+      <span class="countdown-intro">TIME LEFT UNTIL NEW YEAR 2027</span>
       <div class="countdown-units">
-        <div class="countdown-unit"><strong id="nyDays">00</strong><small>Days</small></div>
+        <div class="countdown-unit"><strong id="nyDays">00</strong><small>Days Left</small></div>
         <div class="countdown-unit"><strong id="nyHours">00</strong><small>Hours</small></div>
         <div class="countdown-unit"><strong id="nyMinutes">00</strong><small>Minutes</small></div>
         <div class="countdown-unit"><strong id="nySeconds">00</strong><small>Seconds</small></div>
