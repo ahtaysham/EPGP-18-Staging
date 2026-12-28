@@ -1,12 +1,12 @@
 const fs = require('node:fs');
-const host = (process.env.POSTHOG_HOST || 'https://us.posthog.com').replace(/\\/$/, '');
+const host = (process.env.POSTHOG_HOST || 'https://us.posthog.com').replace(/\/+$/, '');
 const projectId = process.env.POSTHOG_PROJECT_ID || '831885';
 const apiKey = process.env.POSTHOG_PERSONAL_API_KEY;
 const output = 'analytics/traffic.json';
 async function main() {
   fs.mkdirSync('analytics', { recursive: true });
   if (!apiKey) { fs.writeFileSync(output, JSON.stringify({ configured: false, fetched_at: new Date().toISOString() }, null, 2)); console.log('PostHog secret absent; deployed safe placeholder snapshot.'); return; }
-  if (!/^\\d+$/.test(projectId)) throw new Error('POSTHOG_PROJECT_ID must be numeric.');
+  if (!/^\d+$/.test(projectId)) throw new Error('POSTHOG_PROJECT_ID must be numeric.');
   async function query(hogql) {
     const response = await fetch(`${host}/api/projects/${projectId}/query/`, { method:'POST', headers:{Authorization:`Bearer ${apiKey}`,'Content-Type':'application/json'}, body:JSON.stringify({query:{kind:'HogQLQuery',query:hogql}}) });
     if (!response.ok) throw new Error(`PostHog API HTTP ${response.status}: ${(await response.text()).slice(0,300)}`);
